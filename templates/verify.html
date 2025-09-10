@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header">
+        <i class="fas fa-fingerprint"></i>
+        <h2>Face Verification</h2>
+    </div>
+
+    <div class="instructions">
+        <h3>Verification Tips</h3>
+        <ul>
+            <li>Position your face within the guide circle</li>
+            <li>Ensure your face is well-lit</li>
+            <li>Look directly at the camera</li>
+            <li>Maintain a neutral expression</li>
+        </ul>
+    </div>
+
+    <div class="camera-container">
+        <video id="video" width="640" height="480" autoplay playsinline></video>
+        <div class="face-guide"></div>
+        <canvas id="canvas" width="640" height="480" style="display:none;"></canvas>
+    </div>
+
+    <div class="preview-container" id="preview-container" style="display: none;">
+        <h3>Capture Preview</h3>
+        <img id="preview" alt="Preview">
+    </div>
+
+    <div class="camera-controls">
+        <button type="button" id="capture-btn" class="btn btn-primary">
+            <i class="fas fa-camera"></i> Capture Image
+        </button>
+        <button type="button" id="verify-btn" class="btn btn-secondary" disabled>
+            <i class="fas fa-search"></i> Verify Identity
+        </button>
+        <button type="button" id="retry-btn" class="btn btn-outline" style="display:none;">
+            <i class="fas fa-redo"></i> Retry
+        </button>
+    </div>
+
+    <div id="status" class="status"></div>
+    <div id="results" class="results-container"></div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/verify.js') }}"></script>
+{% endblock %}

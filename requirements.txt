@@ -1,0 +1,6 @@
+# requirements.txt
+flask
+face-recognition
+numpy
+opencv-python
+dlib

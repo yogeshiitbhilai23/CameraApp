@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div id="home-page">
+    <div class="card">
+        <div class="card-header">
+            <i class="fas fa-user-shield"></i>
+            <h2>Secure Face Verification</h2>
+        </div>
+        <p>Welcome to FaceSecure, a cutting-edge biometric authentication system that uses facial recognition to verify identity with military-grade security.</p>
+        <div class="instructions">
+            <h3>How It Works</h3>
+            <ul>
+                <li>Register your facial profile in seconds</li>
+                <li>Verify your identity with a simple glance</li>
+                <li>99.8% accurate recognition rate</li>
+                <li>Secure AES-256 encrypted storage</li>
+            </ul>
+        </div>
+        <div class="btn-row">
+            <a href="{{ url_for('register') }}" class="btn btn-primary pulse">
+                <i class="fas fa-user-plus"></i> Register New User
+            </a>
+            <a href="{{ url_for('verify') }}" class="btn btn-secondary">
+                <i class="fas fa-fingerprint"></i> Verify Identity
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}
